@@ -1,0 +1,52 @@
+# WRF Compilation – Quick User Guide
+############################
+## Author: Saikrishna
+## contact : sivasai351@gmail.com
+############################
+
+
+| Step                         | Action                                                                            | Command / Details                          |
+| ---------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------ |
+| **1. Load Environment**      | Load the compiler, MPI, and required library environment.                         | `source ~/.bashrc_snr`                     |
+| **2. Download WRF**          | Download the required WRF version from the official repository or project source. | `wget <WRF_SOURCE_CODE_URL>`               |
+| **3. Extract WRF**           | Extract the downloaded WRF archive.                                               | `tar -xvzf wrf.v.x.tar.gz`                 |
+| **4. Enter WRF Directory**   | Move into the extracted WRF source directory.                                     | `cd WRF-<version>`                         |
+| **5. Configure WRF**         | Run the WRF configuration script.                                                 | `./configure`                              |
+| **6. Select Compiler**       | Select the configuration option for the PARAM machine.                            | **Option 21**                              |
+| **7. Select Nesting**        | Select the basic nesting option when prompted.                                    | **Option 1**                               |
+| **8. Check Configuration**   | Open the generated configuration file.                                            | `vi configure.wrf`                         |
+| **9. Update Compiler Names** | Replace the MPI compiler commands if required.                                    | `mpiif90 → mpiifort`<br>`mpiifcc → mpiicc` |
+| **10. Compile WRF-Fire**     | Compile the WRF-Fire case and save the output in a log file.                      | `./compile em_fire >& log.compile &`       |
+| **11. Monitor Compilation**  | Monitor the compilation progress.                                                 | `tail -f log.compile`                      |
+| **12. Check Errors**         | Search the compilation log for errors.                                            | `grep -i "error" log.compile`              |
+| **13. Verify Installation**  | Confirm that the WRF executable files were generated.                             | `ls -lh main/*.exe`                        |
+
+## Complete Command Sequence
+
+```bash
+source ~/.bashrc_snr
+
+wget <WRF_SOURCE_CODE_URL>
+
+tar -xvzf wrf.v.x.tar.gz
+
+cd WRF-<version>
+
+./configure
+# Select PARAM machine option: 21
+# Select nesting option: 1
+
+# Modify configure.wrf if required:
+# mpiif90  → mpiifort
+# mpiifcc  → mpiicc
+
+./compile em_fire >& log.compile &
+
+tail -f log.compile
+
+grep -i "error" log.compile
+
+ls -lh main/*.exe
+```
+
+**Compilation is successful when the required WRF executable files are generated without compilation errors.**
